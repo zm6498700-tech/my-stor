@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISION Streetwear | المتجر الرسمي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+    body { font-family: 'Cairo', sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .cloth-canvas {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .tshirt-mock {
+      width: 130px;
+      height: 150px;
+      position: relative;
+      border-radius: 12px 12px 18px 18px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.6), 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .tshirt-mock::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 18px;
+      background: #09090b;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    .tshirt-sleeve-l, .tshirt-sleeve-r {
+      position: absolute;
+      top: 0;
+      width: 40px;
+      height: 55px;
+      border-radius: 8px;
+    }
+    .tshirt-sleeve-l { left: -26px; transform: rotate(18deg); }
+    .tshirt-sleeve-r { right: -26px; transform: rotate(-18deg); }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen relative pb-16 select-none">
+
+  <!-- Announcement Bar -->
+  <div class="bg-red-600 text-white text-center py-2 text-xs font-bold tracking-wide">
+    🔥 خصومات الافتتاح الحصرية من VISION — الشحن سريع والمعاينة قبل الاستلام!
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex justify-between items-center px-6 py-4 border-b border-zinc-800 sticky top-0 bg-black/90 backdrop-blur-md z-40">
+    <div class="text-3xl font-black tracking-widest cursor-pointer text-white flex items-center gap-1" onclick="showPage('home')">
+      VISION<span class="text-red-600 text-4xl">.</span>
+    </div>
+    
+    <div class="flex items-center gap-3">
+      <a href="https://wa.me/201118548467?text=%D8%A3%D9%87%D9%84%D8%A3%D9%8B%20VISION%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AD%D8%A7%D8%AC%D8%A9" target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-bold px-4 py-2 rounded-full text-xs transition flex items-center gap-2">
+        <span>💬 واتساب المبيعات</span>
+      </a>
+
+      <button onclick="toggleCart()" class="relative bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold px-4 py-2 rounded-full text-xs transition flex items-center gap-2">
+        <span>🛒 السلة</span>
+        <span id="cart-count" class="bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-black">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page-content fade-in">
+    <!-- Hero Section -->
+    <div class="text-center py-16 px-4 bg-gradient-to-b from-zinc-900 via-black to-black border-b border-zinc-800">
+      <span class="text-red-500 font-bold text-xs bg-red-500/10 px-4 py-1.5 rounded-full border border-red-500/20 uppercase tracking-widest">STREETWEAR COLLECTION</span>
+      <h1 class="text-5xl md:text-7xl font-black mt-4 tracking-tight">WEAR THE <span class="text-red-600">VISION</span></h1>
+      <p class="text-zinc-400 text-sm md:text-base mt-3 max-w-md mx-auto">خامات قطن مصري ثقيل بريميم 100% صُممت لتعيش يومك بأقصى درجات الثقة والأناقة.</p>
+      
+      <!-- Search Box & Filter -->
+      <div class="max-w-md mx-auto mt-6 px-4">
+        <input type="text" id="search-input" oninput="searchProducts()" placeholder="🔍 ابحث عن موديل أو منتج..." class="w-full bg-zinc-900 border border-zinc-800 rounded-full px-5 py-2.5 text-xs text-white focus:outline-none focus:border-red-600 transition">
+      </div>
+
+      <div class="flex justify-center gap-2 mt-6 flex-wrap" id="filter-buttons">
+        <button onclick="filterProducts('all', this)" class="filter-btn bg-red-600 text-white text-xs px-5 py-2 rounded-full border border-zinc-800 font-bold transition">🔥 الكل</button>
+        <button onclick="filterProducts('tees', this)" class="filter-btn bg-zinc-900 hover:bg-red-600 text-white text-xs px-5 py-2 rounded-full border border-zinc-800 font-bold transition">👕 تيشيرتات VISION</button>
+        <button onclick="filterProducts('winter', this)" class="filter-btn bg-zinc-900 hover:bg-red-600 text-white text-xs px-5 py-2 rounded-full border border-zinc-800 font-bold transition">❄️ هوديز وبلوفرات</button>
+      </div>
+    </div>
+
+    <!-- Value Proposition -->
+    <div class="max-w-6xl mx-auto px-6 my-10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+        <div class="text-2xl mb-1">🧵</div>
+        <h4 class="font-bold text-xs text-white">قطن ثقيل 100%</h4>
+        <p class="text-[10px] text-zinc-400 mt-1">خامات بريميم لا تكش أو يتغير لونها</p>
+      </div>
+      <div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+        <div class="text-2xl mb-1">🚀</div>
+        <h4 class="font-bold text-xs text-white">شحن سريع</h4>
+        <p class="text-[10px] text-zinc-400 mt-1">توصيل لجميع المحافظات</p>
+      </div>
+      <div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+        <div class="text-2xl mb-1">📦</div>
+        <h4 class="font-bold text-xs text-white">معاينة قبل الدفع</h4>
+        <p class="text-[10px] text-zinc-400 mt-1">حق فحص واستلام شحنتك باطمئنان</p>
+      </div>
+      <div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+        <div class="text-2xl mb-1">🔄</div>
+        <h4 class="font-bold text-xs text-white">استبدال ورجوع ميسر</h4>
+        <p class="text-[10px] text-zinc-400 mt-1">تغيير المقاس بسهولة فائقة</p>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="max-w-6xl mx-auto p-6">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-2xl font-black">تشكيلة ملابس VISION 🔥</h2>
+          <p class="text-xs text-zinc-500 font-bold mt-1">اختر موديلك المفضّل واطلبه مباشرة</p>
+        </div>
+        <button onclick="openSizeGuide()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold px-3.5 py-2 rounded-lg border border-zinc-700 transition">📏 دليل المقاسات</button>
+      </div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- JS Product Injections -->
+      </div>
+    </div>
+
+    <!-- Review Section Banner -->
+    <div class="max-w-4xl mx-auto my-8 p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-right">
+        <h3 class="font-bold text-sm text-white">اشتريت من VISION قبل كده؟ ⭐</h3>
+        <p class="text-xs text-zinc-400 mt-1">شاركنا رأيك وتقييمك للمنتج ورأيك هينزل على موقعنا مباشرة!</p>
+      </div>
+      <button onclick="openReviewModal('منتجات VISION')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition whitespace-nowrap">إرسال تقييمك للمدير ✍️</button>
+    </div>
+
+    <!-- CEO Statement -->
+    <div class="max-w-4xl mx-auto my-12 p-8 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-center">
+      <p class="text-zinc-300 italic text-sm md:text-base mb-4">"هدفنا في VISION تقديم خامة بريميم وتصاميم تعبر عن هويتك الحقيقية بكل ثقة وبدون أي مساومة على الجودة."</p>
+      <h4 class="font-black text-red-500 text-sm mb-4">حازم السباعي — مدير البراند</h4>
+      
+      <a href="https://wa.me/201118548467" target="_blank" class="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-6 py-2.5 rounded-full text-xs border border-zinc-700 transition">
+        <span>💬 تواصل مباشر مع أ/ حازم (01118548467)</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-product" class="page-content hidden max-w-4xl mx-auto p-6 fade-in">
+    <button onclick="showPage('home')" class="text-xs text-zinc-400 hover:text-white mb-6 flex items-center gap-1 font-bold">➡️ العودة للرئيسية</button>
+    <div id="product-detail-content" class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-zinc-900 p-6 md:p-8 rounded-3xl border border-zinc-800">
+      <!-- JS Product Details -->
+    </div>
+  </div>
+
+  <!-- SIZE GUIDE MODAL -->
+  <div id="size-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl max-w-md w-full relative">
+      <button onclick="closeSizeGuide()" class="absolute top-4 left-4 text-zinc-400 hover:text-white font-bold">✕</button>
+      <h3 class="text-lg font-black text-white mb-4">📏 جدول مقاسات VISION (سم)</h3>
+      <table class="w-full text-xs text-right text-zinc-300 border-collapse">
+        <thead>
+          <tr class="border-b border-zinc-800 text-red-500 font-bold">
+            <th class="py-2">المقاس</th>
+            <th class="py-2">العرض (Chest)</th>
+            <th class="py-2">الطول (Length)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-zinc-800/50"><td class="py-2 font-bold">S</td><td>52 cm</td><td>70 cm</td></tr>
+          <tr class="border-b border-zinc-800/50"><td class="py-2 font-bold">M</td><td>55 cm</td><td>72 cm</td></tr>
+          <tr class="border-b border-zinc-800/50"><td class="py-2 font-bold">L</td><td>58 cm</td><td>74 cm</td></tr>
+          <tr class="border-b border-zinc-800/50"><td class="py-2 font-bold">XL</td><td>61 cm</td><td>76 cm</td></tr>
+          <tr><td class="py-2 font-bold">XXL</td><td>64 cm</td><td>78 cm</td></tr>
+        </tbody>
+      </table>
+      <p class="text-[10px] text-zinc-500 mt-4">* جميع المنتجات مصممة بقصة Oversized Fit العصرية.</p>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div id="review-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl max-w-md w-full relative">
+      <button onclick="closeReviewModal()" class="absolute top-4 left-4 text-zinc-400 hover:text-white font-bold">✕</button>
+      <h3 class="text-base font-black text-white mb-2">⭐ كتابة تقييم ورأي</h3>
+      <p id="review-product-target" class="text-xs text-red-500 mb-4 font-bold"></p>
+      
+      <div class="space-y-3">
+        <div>
+          <label class="text-[10px] text-zinc-400 block mb-1">التقييم:</label>
+          <select id="review-stars" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-xs text-white">
+            <option value="5">⭐⭐⭐⭐⭐ (ممتاز جداً)</option>
+            <option value="4">⭐⭐⭐⭐ (جيد جداً)</option>
+            <option value="3">⭐⭐⭐ (مقبول)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[10px] text-zinc-400 block mb-1">رأيك بالتفصيل:</label>
+          <textarea id="review-text" placeholder="اكتب رأيك في الخامة والمقاس والتوصيل..." class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs text-white h-24 resize-none focus:outline-none focus:border-red-600"></textarea>
+        </div>
+        <button onclick="submitReview()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-xs transition">إرسال للواتساب 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR & CHECKOUT -->
+  <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden"></div>
+  <div id="cart-sidebar" class="fixed inset-y-0 left-0 w-full max-w-md bg-zinc-950 border-r border-zinc-800 z-50 transform -translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+    <div>
+      <div class="flex justify-between items-center border-b border-zinc-800 pb-4">
+        <h3 class="font-bold text-lg">سلة الشراء 🛒</h3>
+        <button onclick="toggleCart()" class="text-zinc-400 hover:text-white font-bold text-lg">✕</button>
+      </div>
+      
+      <div id="cart-items" class="mt-4 space-y-3 max-h-[35vh] overflow-y-auto pr-1">
+        <!-- JS Cart Items -->
+      </div>
+
+      <div id="checkout-form-container" class="mt-6 border-t border-zinc-800 pt-4 hidden">
+        <h4 class="font-bold text-xs text-red-500 mb-3">بيانات التوصيل والشحن 📦</h4>
+        <div class="space-y-2 text-xs">
+          <input type="text" id="cust-name" placeholder="الاسم بالكامل *" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-red-600">
+          <input type="tel" id="cust-phone" placeholder="رقم الموبايل *" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-red-600">
+          <input type="text" id="cust-governorate" placeholder="المحافظة *" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-red-600">
+          <textarea id="cust-address" placeholder="العنوان بالتفصيل *" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2.5 text-white focus:outline-none focus:border-red-600 h-16 resize-none"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-zinc-800 pt-4 mt-4">
+      <div class="flex justify-between font-bold text-lg mb-4">
+        <span>الإجمالي:</span>
+        <span id="cart-total" class="text-red-500 font-black">0 ج.م</span>
+      </div>
+      <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl transition text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-600/20">
+        <span>💬 تأكيد الطلب وإرساله للواتساب</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-bold px-6 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition duration-300 z-50">
+    تمت الإضافة للسلة بنجاح! 🛒
+  </div>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a href="https://wa.me/201118548467?text=%D8%A3%D9%87%D9%84%D8%A3%D9%8B%20VISION%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA" target="_blank" title="تواصل عبر الواتساب" class="fixed bottom-6 right-6 bg-green-600 hover:bg-green-500 text-white font-bold px-5 py-3 rounded-full shadow-2xl z-40 transition flex items-center gap-2 text-sm">
+    <span>💬</span>
+    <span class="hidden md:inline">واتساب: 01118548467</span>
+  </a>
+
+  <script>
+    const products = [
+      { 
+        id: 1, 
+        name: "VISION Signature Acid Wash Heavy Tee", 
+        price: 480, 
+        category: "tees", 
+        color: "#3f3f46",
+        sleeveColor: "#27272a",
+        desc: "تيشيرت معالجة بالرماد (Acid Wash) براند VISION، خامة 280 GSM قطن 100% ثقيل بقصة Oversized.", 
+        tag: "VISION Acid Wash",
+        rating: "⭐️⭐️⭐️⭐️⭐️ (4.9)",
+        review: "خامة ممتازة وتقفيل الموديل تحفة"
+      },
+      { 
+        id: 2, 
+        name: "VISION Essential Heavy Black Tee", 
+        price: 390, 
+        category: "tees", 
+        color: "#18181b",
+        sleeveColor: "#09090b",
+        desc: "تيشيرت VISION أسود أساسي ثقيل بقصة واسعة مريحة. خامة قطنية عالية الجودة لا تكش بعد الغسيل.", 
+        tag: "VISION Essential",
+        rating: "⭐️⭐️⭐️⭐️⭐️ (5.0)",
+        review: "الأساسي لكل خروجة مريحة"
+      },
+      { 
+        id: 3, 
+        name: "VISION Streetwear Heavy Hoodie Black", 
+        price: 750, 
+        category: "winter", 
+        color: "#111827",
+        sleeveColor: "#030712",
+        desc: "هودي اسود ثقيل مع طباعة لوجو VISION الناعم وبطانة دافئة جداً مخصصة للشتاء.", 
+        tag: "VISION Hoodie",
+        rating: "⭐️⭐️⭐️⭐️⭐️ (4.8)",
+        review: "دفء وخامة محترمة جداً"
+      },
+      { 
+        id: 4, 
+        name: "VISION Half-Zip Navy Pullover", 
+        price: 680, 
+        category: "winter", 
+        color: "#1e293b",
+        sleeveColor: "#0f172a",
+        desc: "بلوفر كحلي من VISION برقبة وسوستة نصية أنيقة، خامة شتوية ممتازة لمظهر شبابي راقي.", 
+        tag: "VISION Pullover",
+        rating: "⭐️⭐️⭐️⭐️⭐️ (4.9)",
+        review: "شيك جداً ومريح للارتداء اليومي"
+      },
+      { 
+        id: 5, 
+        name: "VISION Textured Ribbed Henley Tee", 
+        price: 420, 
+        category: "tees", 
+        color: "#27272a",
+        sleeveColor: "#18181b",
+        desc: "تيشيرت بأزرار وقماش مضلع عالي الجودة من VISION يناسب الإطلالات الكاجوال والرسمية.", 
+        tag: "VISION Ribbed",
+        rating: "⭐️⭐️⭐️⭐️⭐️ (4.7)",
+        review: "التفاصيل مضبوطة بالمسطرة"
+      }
+    ];
+
+    let cart = [];
+    let selectedSizes = {};
+    let activeReviewTarget = "";
+
+    function renderProducts(items) {
+      const grid = document.getElementById('products-grid');
+      if(items.length === 0) {
+        grid.innerHTML = `<p class="text-zinc-500 text-center col-span-3 py-10">لا توجد منتجات تطابق البحث</p>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => {
+        if(!selectedSizes[p.id]) selectedSizes[p.id] = 'M';
+        return `
+        <div class="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-4 hover:border-zinc-700 transition flex flex-col justify-between group">
+          <div>
+            <div onclick="openProduct(${p.id})" class="cursor-pointer overflow-hidden rounded-xl bg-zinc-950 mb-4 h-72 flex flex-col items-center justify-center relative border border-zinc-800/50">
+              <span class="absolute top-3 right-3 text-[10px] font-bold bg-zinc-800/90 backdrop-blur-md text-zinc-300 px-2.5 py-1 rounded-full border border-zinc-700">${p.tag}</span>
+              <div class="cloth-canvas">
+                <div class="tshirt-mock" style="background-color: ${p.color};">
+                  <div class="tshirt-sleeve-l" style="background-color: ${p.sleeveColor};"></div>
+                  <div class="tshirt-sleeve-r" style="background-color: ${p.sleeveColor};"></div>
+                  <div class="absolute inset-0 flex items-center justify-center text-[10px] font-black tracking-widest text-white/40">VISION</div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[10px] text-yellow-500 font-bold mb-1">${p.rating}</div>
+            <h3 onclick="openProduct(${p.id})" class="font-bold text-base cursor-pointer hover:text-red-500 transition">${p.name}</h3>
+            <p class="text-zinc-400 text-xs mt-1 line-clamp-2">${p.desc}</p>
+            
+            <div class="mt-3">
+              <span class="text-[10px] text-zinc-400 font-bold block mb-1.5">اختر المقاس السريع:</span>
+              <div class="flex gap-1.5">
+                ${['S', 'M', 'L', 'XL', 'XXL'].map(sz => `
+                  <button onclick="setSize(${p.id}, '${sz}', event)" class="size-btn-${p.id} ${selectedSizes[p.id] === sz ? 'bg-red-600 text-white border-red-600' : 'bg-zinc-800 text-zinc-300 border-zinc-700'} border text-[10px] font-bold px-2 py-1 rounded transition">
+                    ${sz}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex justify-between items-center mt-6 pt-4 border-t border-zinc-800 gap-2">
+            <span class="text-lg font-black text-white">${p.price} <span class="text-xs text-zinc-500">ج.م</span></span>
+            <div class="flex gap-1">
+              <button onclick="addToCart(${p.id})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition">إضافة 🛒</button>
+              <button onclick="openProduct(${p.id})" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold px-3 py-2 rounded-lg border border-zinc-700 transition">تفاصيل</button>
+            </div>
+          </div>
+        </div>
+      `}).join('');
+    }
+
+    function searchProducts() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      renderProducts(filtered);
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('#filter-buttons .filter-btn').forEach(b => {
+        b.classList.remove('bg-red-600');
+        b.classList.add('bg-zinc-900');
+      });
+      btn.classList.remove('bg-zinc-900');
+      btn.classList.add('bg-red-600');
+
+      if(cat === 'all') renderProducts(products);
+      else renderProducts(products.filter(p => p.category === cat));
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`page-${pageId}`).classList.remove('hidden');
+      window.scrollTo(0,0);
+    }
+
+    function setSize(productId, size, evt) {
+      selectedSizes[productId] = size;
+      if(evt) {
+        document.querySelectorAll(`.size-btn-${productId}`).forEach(btn => {
+          btn.classList.remove('bg-red-600', 'text-white', 'border-red-600');
+          btn.classList.add('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+        });
+        evt.target.classList.remove('bg-zinc-800', 'text-zinc-300', 'border-zinc-700');
+        evt.target.classList.add('bg-red-600', 'text-white', 'border-red-600');
+      }
+    }
+
+    function openProduct(id) {
+      const p = products.find(prod => prod.id === id);
+      const detail = document.getElementById('product-detail-content');
+      if(!selectedSizes[id]) selectedSizes[id] = 'M';
+
+      detail.innerHTML = `
+        <div class="bg-black rounded-2xl p-8 flex flex-col items-center justify-center border border-zinc-800 min-h-[300px] relative">
+          <span class="absolute top-4 right-4 text-xs font-bold bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full border border-zinc-700">${p.tag}</span>
+          <div class="cloth-canvas scale-125">
+            <div class="tshirt-mock" style="background-color: ${p.color};">
+              <div class="tshirt-sleeve-l" style="background-color: ${p.sleeveColor};"></div>
+              <div class="tshirt-sleeve-r" style="background-color: ${p.sleeveColor};"></div>
+              <div class="absolute inset-0 flex items-center justify-center text-[10px] font-black tracking-widest text-white/40">VISION</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center">
+              <span class="text-red-500 text-xs font-black uppercase tracking-widest">VISION ORIGINAL</span>
+              <span class="text-xs text-yellow-500 font-bold">${p.rating}</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black mt-2">${p.name}</h2>
+            <p class="text-zinc-400 text-xs md:text-sm mt-4 leading-relaxed">${p.desc}</p>
+            
+            <div class="mt-4 bg-zinc-950 p-3 rounded-xl border border-zinc-800">
+              <span class="text-[10px] text-zinc-500 block">رأي عميل:</span>
+              <p class="text-xs italic text-zinc-300 mt-0.5">"${p.review}"</p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex justify-between items-center mb-3">
+                <label class="text-xs font-bold text-zinc-300">اختر المقاس:</label>
+                <button onclick="openSizeGuide()" class="text-[10px] text-red-500 underline font-bold">دليل المقاسات</button>
+              </div>
+              <div class="flex gap-2 flex-wrap">
+                ${['S', 'M', 'L', 'XL', 'XXL'].map(size => `
+                  <button onclick="setSize(${p.id}, '${size}', event)" class="size-btn-${p.id} ${selectedSizes[p.id] === size ? 'bg-red-600 text-white border-red-600' : 'bg-zinc-800 border-zinc-700'} border px-4 py-2 rounded-lg text-xs font-bold transition">
+                    ${size}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 border-t border-zinc-800 pt-4 flex gap-2 justify-between items-center">
+            <div>
+              <span class="text-xs text-zinc-500 block">السعر</span>
+              <span class="text-2xl font-black">${p.price} ج.م</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openReviewModal('${p.name}')" class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold px-3 py-3 rounded-xl transition border border-zinc-700">⭐ تقييم</button>
+              <button onclick="addToCart(${p.id})" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-3.5 rounded-xl text-xs transition shadow-lg shadow-red-600/30">إضافة للسلة 🛒</button>
+            </div>
+          </div>
+        </div>
+      `;
+      showPage('product');
+    }
+
+    function openSizeGuide() { document.getElementById('size-modal').classList.remove('hidden'); }
+    function closeSizeGuide() { document.getElementById('size-modal').classList.add('hidden'); }
+
+    function openReviewModal(productName) {
+      activeReviewTarget = productName;
+      document.getElementById('review-product-target').innerText = `المنتج: ${productName}`;
+      document.getElementById('review-modal').classList.remove('hidden');
+    }
+    function closeReviewModal() { document.getElementById('review-modal').classList.add('hidden'); }
+
+    function submitReview() {
+      const stars = document.getElementById('review-stars').value;
+      const text = document.getElementById('review-text').value.trim();
+      if(!text) return alert('برجاء كتابة رأيك قبل الإرسال');
+
+      const waMsg = `أهلاً أستاذ حازم، حابب أشارك تقييمي لـ (${activeReviewTarget}):%0A%0Aالتقييم: ${stars}/5 ⭐%0Aالرأي: ${text}`;
+      window.open(`https://wa.me/201118548467?text=${waMsg}`, '_blank');
+      closeReviewModal();
+      document.getElementById('review-text').value = '';
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2000);
+    }
+
+    function toggleCart() {
+      const sidebar = document.getElementById('cart-sidebar');
+      const overlay = document.getElementById('cart-overlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    function addToCart(id) {
+      const p = products.find(prod => prod.id === id);
+      const size = selectedSizes[id] || 'M';
+      
+      const existingIndex = cart.findIndex(item => item.id === id && item.selectedSize === size);
+      if(existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({ ...p, selectedSize: size, qty: 1 });
+      }
+
+      updateCart();
+      showToast();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if(cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCart();
+    }
+
+    function updateCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').innerText = totalCount;
+      
+      const cartItems = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutForm = document.getElementById('checkout-form-container');
+      
+      if(cart.length === 0) {
+        cartItems.innerHTML = `<p class="text-zinc-500 text-center text-xs py-10">السلة فارغة حالياً</p>`;
+        totalEl.innerText = '0 ج.م';
+        checkoutForm.classList.add('hidden');
+        return;
+      }
+
+      checkoutForm.classList.remove('hidden');
+
+      cartItems.innerHTML = cart.map((item, index) => `
+        <div class="flex justify-between items-center bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+          <div class="flex-1">
+            <h4 class="font-bold text-xs">${item.name}</h4>
+            <div class="flex gap-2 items-center mt-1">
+              <span class="text-[10px] bg-zinc-800 text-red-400 px-2 py-0.5 rounded font-bold">مقاس: ${item.selectedSize}</span>
+              <span class="text-xs text-zinc-300 font-bold">${item.price * item.qty} ج.م</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center bg-zinc-800 rounded-lg border border-zinc-700 text-xs">
+              <button onclick="changeQty(${index}, -1)" class="px-2 py-1 text-zinc-400 hover:text-white font-bold">-</button>
+              <span class="px-2 font-bold text-white">${item.qty}</span>
+              <button onclick="changeQty(${index}, 1)" class="px-2 py-1 text-zinc-400 hover:text-white font-bold">+</button>
+            </div>
+            <button onclick="removeFromCart(${index})" class="text-zinc-500 hover:text-red-500 text-xs font-bold p-1">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      totalEl.innerText = `${total} ج.م`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function checkout() {
+      if(cart.length === 0) return alert('السلة فارغة!');
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const gov = document.getElementById('cust-governorate').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if(!name || !phone || !gov || !address) {
+        return alert('برجاء ملء جميع بيانات التوصيل قبل إرسال الطلب!');
+      }
+
+      const itemsList = cart.map(i => `• ${i.name} | مقاس: (${i.selectedSize}) | عدد: [${i.qty}] - ${i.price * i.qty} ج.م`).join('%0A');
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      
+      let text = `أهلاً أستاذ حازم، حابب أطلب أوردر جديد من متجر VISION:%0A%0A`;
+      text += `*بيانات العملاء:*%0A`;
+      text += `👤 الاسم: ${name}%0A`;
+      text += `📞 الموبايل: ${phone}%0A`;
+      text += `📍 المحافظة: ${gov}%0A`;
+      text += `🏠 العنوان: ${address}%0A%0A`;
+      text += `*المنتجات المطلوبة:*%0A${itemsList}%0A%0A`;
+      text += `*الإجمالي:* ${total} ج.م`;
+
+      window.open(`https://wa.me/201118548467?text=${text}`, '_blank');
+    }
+
+    // Init Page
+    renderProducts(products);
+  </script>
+</body>
+</html>
